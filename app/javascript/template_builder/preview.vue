@@ -77,7 +77,7 @@
                     <span>{{ t('edit') }}</span>
                   </button>
                 </li>
-                <li>
+                <li v-if="withConditions">
                   <button
                     class="w-full px-2 py-1 rounded-md hover:bg-neutral-100 flex items-center justify-between text-sm"
                     @click.stop="openConditionsModal(); closeDropdown()"
@@ -211,7 +211,7 @@ export default {
     IconBolt,
     IconPencil
   },
-  inject: ['t', 'getFieldTypeIndex', 'baseFetch', 'isMobile', 'nativePlatform'],
+  inject: ['t', 'getFieldTypeIndex', 'baseFetch', 'isMobile', 'nativePlatform', 'withConditions'],
   props: {
     item: {
       type: Object,
