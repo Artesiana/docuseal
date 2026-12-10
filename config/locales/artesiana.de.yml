@@ -1,0 +1,28 @@
+# Artesiana: deutsche Texte für Anmelde- und Passwortmeldungen, die DocuSeal nur auf Englisch mitbringt.
+de: &artesiana_de
+  devise:
+    failure:
+      already_authenticated: Sie sind bereits angemeldet.
+      inactive: Ihr Konto ist noch nicht aktiviert.
+      invalid: E-Mail-Adresse oder Passwort ist falsch.
+      locked: Ihr Konto ist gesperrt.
+      last_attempt: Sie haben noch einen Versuch, bevor Ihr Konto gesperrt wird.
+      not_found_in_database: E-Mail-Adresse oder Passwort ist falsch.
+      timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.
+      unauthenticated: Bitte melden Sie sich an, um fortzufahren.
+    passwords:
+      no_token: Diese Seite ist nur über den Link aus der E-Mail zum Zurücksetzen des Passworts erreichbar.
+      send_instructions: Sie erhalten in wenigen Minuten eine E-Mail mit einem Link zum Zurücksetzen Ihres Passworts.
+      send_paranoid_instructions: Falls Ihre E-Mail-Adresse bei uns hinterlegt ist, erhalten Sie in wenigen Minuten eine E-Mail mit einem Link zum Zurücksetzen Ihres Passworts.
+      updated: Ihr Passwort wurde geändert. Sie sind jetzt angemeldet.
+      updated_not_active: Ihr Passwort wurde geändert.
+    sessions:
+      signed_in: Erfolgreich angemeldet.
+      signed_out: Erfolgreich abgemeldet.
+      already_signed_out: Erfolgreich abgemeldet.
+    unlocks:
+      send_instructions: Sie erhalten in wenigen Minuten eine E-Mail mit einer Anleitung zum Entsperren Ihres Kontos.
+      unlocked: Ihr Konto wurde entsperrt. Bitte melden Sie sich an.
+
+de-DE:
+  <<: *artesiana_de
