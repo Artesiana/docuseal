@@ -32,7 +32,7 @@ zusammen mit einem Link auf diesen Quellcode.
 ## Bauen
 
 ```sh
-docker build -f Dockerfile.artesiana -t artesiana/docuseal-lh:3.4.1-lh.1 .
+docker build -f Dockerfile.artesiana -t artesiana/docuseal-lh:3.4.1-lh.2 .
 ```
 
 Das Image übernimmt Laufzeit und Abhängigkeiten aus dem offiziellen, per Digest
