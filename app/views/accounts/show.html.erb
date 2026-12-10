@@ -42,7 +42,8 @@
         </div>
       <% end %>
     <% end %>
-    <% if can?(:manage, AccountConfig) %>
+    <%# Artesiana: Feineinstellungen nur über ?erweitert=1, damit die Seite für die Kanzlei schlicht bleibt. %>
+    <% if can?(:manage, AccountConfig) && params[:erweitert].present? %>
       <div class="px-1 mt-8">
         <h2 class="text-2xl font-bold mb-2">
           <%= t('preferences') %>
@@ -292,8 +293,10 @@
         <% end %>
       </div>
     <% end %>
-    <%= render 'compliances' %>
-    <%= render 'integrations' %>
+    <% if params[:erweitert].present? %>
+      <%= render 'compliances' %>
+      <%= render 'integrations' %>
+    <% end %>
     <% if can?(:manage, current_account) && Docuseal.multitenant? && true_user == current_user %>
       <div class="px-1 mt-8">
         <h2 class="text-2xl font-bold mb-2">
@@ -305,4 +308,3 @@
   </div>
   <div class="w-0 lg:w-52"></div>
 </div>
-<%= render 'shared/app_tour', type: 'account' %>

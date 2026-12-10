@@ -1,6 +1,7 @@
-<a href="/" class="flex justify-center items-center">
-  <span class="mr-3">
-    <%= render 'shared/logo', width: '50px', height: '50px' %>
+<div class="flex justify-center items-center space-x-3 text-[#062e5a]">
+  <%= render 'shared/lh_mark', width: 50, height: 50 %>
+  <span class="leading-tight text-left">
+    <span class="block text-xs font-semibold uppercase tracking-[0.22em]"><%= Brand::COMPANY %></span>
+    <span class="block text-2xl font-light"><%= Brand::PRODUCT %></span>
   </span>
-  <h1 class="text-5xl font-bold text-center">DocuSeal</h1>
-</a>
+</div>

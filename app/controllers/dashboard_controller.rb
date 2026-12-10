@@ -39,6 +39,7 @@ class DashboardController < ApplicationController
   def maybe_render_landing
     return if signed_in?
 
-    render 'pages/landing'
+    # Artesiana: statt der DocuSeal-Startseite direkt zur Anmeldung.
+    redirect_to new_user_session_path
   end
 end

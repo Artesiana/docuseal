@@ -1,0 +1,51 @@
+# Artesiana: angepasste DocuSeal-Oberfläche für Lengermann & Hoffmann.
+# Baut nur Oberfläche und Assets neu und übernimmt alles andere unverändert aus dem offiziellen Image.
+ARG BASE_IMAGE=docuseal/docuseal:3.4.1@sha256:a04d43bf6367d92f4e056c5fa289d315170f48cf48e1066979e0b12d4085188d
+
+FROM ruby:4.0.10-alpine AS webpack
+
+ENV RAILS_ENV=production
+ENV NODE_ENV=production
+
+WORKDIR /app
+
+RUN apk add --no-cache nodejs yarn git build-base && \
+    gem install shakapacker
+
+COPY ./package.json ./yarn.lock ./
+
+RUN yarn install --network-timeout 1000000
+
+COPY ./bin/shakapacker ./bin/shakapacker
+COPY ./config/webpack ./config/webpack
+COPY ./config/shakapacker.yml ./config/shakapacker.yml
+COPY ./postcss.config.js ./postcss.config.js
+COPY ./tailwind.config.js ./tailwind.config.js
+COPY ./tailwind.form.config.js ./tailwind.form.config.js
+COPY ./tailwind.dynamic.config.js ./tailwind.dynamic.config.js
+COPY ./tailwind.application.config.js ./tailwind.application.config.js
+COPY ./app/javascript ./app/javascript
+COPY ./app/views ./app/views
+
+RUN echo "gem 'shakapacker'" > Gemfile && ./bin/shakapacker
+
+FROM ${BASE_IMAGE}
+
+WORKDIR /app
+
+RUN rm -rf /app/public/packs
+
+COPY --chown=docuseal:docuseal ./app ./app
+COPY --chown=docuseal:docuseal ./config ./config
+COPY --chown=docuseal:docuseal ./lib ./lib
+COPY --chown=docuseal:docuseal ./public ./public
+COPY --chown=docuseal:docuseal --from=webpack /app/public/packs ./public/packs
+
+RUN bundle exec bootsnap precompile -j 1 --gemfile app/ lib/ && \
+    chown -R docuseal:docuseal /app/tmp/cache
+
+LABEL org.opencontainers.image.source="https://github.com/Artesiana/docuseal" \
+      org.opencontainers.image.licenses="AGPL-3.0-only" \
+      org.opencontainers.image.description="DocuSeal 3.4.1 mit Oberfläche für Lengermann & Hoffmann"
+
+WORKDIR /data/docuseal
