@@ -21,8 +21,8 @@ body {
 
 /* Überschriften ruhig wie im TelefonCockpit: Navy, nicht fett. */
 main h1,
-main .text-3xl.font-bold,
-main .text-4xl.font-bold {
+main h1.font-bold,
+main h1.font-semibold {
   color: var(--lh-navy);
   font-weight: 400;
   letter-spacing: -0.022em;
