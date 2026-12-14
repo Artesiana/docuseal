@@ -287,13 +287,17 @@ class SubmitterMailer < ApplicationMailer
     storage_attachments.each do |attachment|
       total_size += attachment.byte_size
 
-      break if total_size >= MAX_ATTACHMENTS_SIZE
+      break if total_size >= max_attachments_size
 
       filename = Submitters.build_document_filename(submitter, attachment.blob, filename_format)
       attachments[filename.to_s.tr('"', "'")] = attachment.download
     end
 
     total_size
+  end
+
+  def max_attachments_size
+    GraphMailDelivery.configured? ? GraphMailDelivery::MAX_ATTACHMENTS_SIZE : MAX_ATTACHMENTS_SIZE
   end
 
   def from_address_for_submitter(submitter)

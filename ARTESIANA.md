@@ -22,6 +22,14 @@ die Feineinstellungen des Kontos über `/settings/account?erweitert=1`.
 Kanzleiname, Produktname und Quellcode-Link lassen sich über `BRAND_COMPANY`,
 `BRAND_PRODUCT` und `BRAND_SOURCE_URL` setzen (siehe `config/initializers/brand.rb`).
 
+## Mailversand über Microsoft 365
+
+Sind `MS_GRAPH_TENANT_ID`, `MS_GRAPH_CLIENT_ID`, `MS_GRAPH_CLIENT_SECRET` und `MS_GRAPH_SENDER`
+gesetzt, verschickt DocuSeal alle Mails über Microsoft Graph (`lib/graph_mail_delivery.rb`)
+statt über SMTP. Die App braucht die Anwendungsberechtigung `Mail.Send`. Anhänge gehen bis
+zusammen 2 MB mit, größere Dokumente sind nur über den Link in der Mail abrufbar.
+Ohne diese Variablen gilt die normale SMTP-Einstellung.
+
 ## Lizenz
 
 DocuSeal steht unter der AGPLv3 mit Zusatzbedingungen nach §7(b)
@@ -32,7 +40,7 @@ zusammen mit einem Link auf diesen Quellcode.
 ## Bauen
 
 ```sh
-docker build -f Dockerfile.artesiana -t artesiana/docuseal-lh:3.4.1-lh.3 .
+docker build -f Dockerfile.artesiana -t artesiana/docuseal-lh:3.4.1-lh.4 .
 ```
 
 Das Image übernimmt Laufzeit und Abhängigkeiten aus dem offiziellen, per Digest

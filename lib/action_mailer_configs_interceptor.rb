@@ -15,6 +15,15 @@ module ActionMailerConfigsInterceptor
       return message
     end
 
+    if GraphMailDelivery.configured?
+      message.delivery_method(GraphMailDelivery)
+
+      account_name = Account.order(:id).first&.name.presence || Brand::COMPANY
+      message.from = %("#{account_name.delete('"')}" <#{GraphMailDelivery.sender}>)
+
+      return message
+    end
+
     if Rails.env.production? && Rails.application.config.action_mailer.delivery_method
       from = ENV.fetch('SMTP_FROM').to_s.split(',').sample
 

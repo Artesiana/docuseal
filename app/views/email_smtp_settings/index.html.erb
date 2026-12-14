@@ -2,6 +2,12 @@
 <div class="flex flex-wrap space-y-4 md:flex-nowrap md:space-y-0">
   <%= render 'shared/settings_nav' %>
   <div class="flex-grow max-w-xl mx-auto min-w-0">
+    <% if GraphMailDelivery.configured? %>
+      <%# Artesiana: Versand läuft über Microsoft Graph, SMTP-Felder wären wirkungslos. %>
+      <h1 class="text-3xl md:text-4xl font-bold mb-4"><%= t('email') %></h1>
+      <p>E-Mails werden über Microsoft 365 verschickt. Absender ist <strong><%= GraphMailDelivery.sender %></strong>.</p>
+      <p class="mt-2">Hier ist nichts einzustellen.</p>
+    <% else %>
     <h1 class="text-3xl md:text-4xl font-bold mb-4">Email SMTP</h1>
     <% value = @encrypted_config.value || {} %>
     <%= form_for @encrypted_config, url: settings_email_index_path, method: :post, html: { autocomplete: 'off', class: 'space-y-4' } do |f| %>
@@ -62,6 +68,7 @@
       <div class="flex justify-center pt-2">
         <%= button_to t('reset_default'), settings_email_path(@encrypted_config), method: :delete, class: 'link', data: { turbo_confirm: t('are_you_sure_') } %>
       </div>
+    <% end %>
     <% end %>
   </div>
   <div class="w-0 lg:w-52"></div>
